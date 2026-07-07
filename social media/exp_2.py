@@ -1,0 +1,166 @@
+import cv2
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.utils import shuffle
+from keras.models import Sequential
+from keras.layers import Dense, Flatten, Conv2D, MaxPool2D
+from keras.optimizers import Adam
+from keras.utils import to_categorical
+
+data = pd.read_csv(r"A_ZHandwrittenData.csv").astype("float32")
+
+X = data.drop("0", axis=1)
+y = data["0"]
+
+train_x, test_x, train_y, test_y = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+train_x = np.reshape(train_x.values, (train_x.shape[0], 28, 28))
+test_x = np.reshape(test_x.values, (test_x.shape[0], 28, 28))
+
+word_dict = {i: chr(65 + i) for i in range(26)}
+
+y_int = np.array(y, dtype=np.int32)
+count = np.zeros(26, dtype=int)
+
+for i in y_int:
+    count[i] += 1
+
+alphabets = [word_dict[i] for i in range(26)]
+
+fig, ax = plt.subplots(1, 1, figsize=(10, 10))
+ax.barh(alphabets, count)
+plt.xlabel("Number of Elements")
+plt.ylabel("Alphabets")
+plt.title("Distribution of Characters")
+plt.minorticks_on()
+plt.grid(which="major", linestyle="-", linewidth=0.5, color="red")
+plt.grid(which="minor", linestyle=":", linewidth=0.5, color="black")
+plt.show()
+
+shuff = shuffle(train_x[:100], random_state=42)
+
+fig, ax = plt.subplots(3, 3, figsize=(10, 10))
+axes = ax.flatten()
+
+for i in range(9):
+    _, img_bin = cv2.threshold(shuff[i], 30, 200, cv2.THRESH_BINARY)
+    axes[i].imshow(img_bin, cmap="gray")
+    axes[i].axis("off")
+
+plt.show()
+
+train_X = train_x.reshape(train_x.shape[0], 28, 28, 1)
+test_X = test_x.reshape(test_x.shape[0], 28, 28, 1)
+
+print("Train data shape:", train_X.shape)
+print("Test data shape:", test_X.shape)
+
+train_yOHE = to_categorical(train_y, num_classes=26)
+test_yOHE = to_categorical(test_y, num_classes=26)
+
+print("Train labels shape:", train_yOHE.shape)
+print("Test labels shape:", test_yOHE.shape)
+
+model = Sequential([
+    Conv2D(32, (3, 3), activation="relu", input_shape=(28, 28, 1)),
+    MaxPool2D(pool_size=(2, 2), strides=2),
+
+    Conv2D(64, (3, 3), activation="relu", padding="same"),
+    MaxPool2D(pool_size=(2, 2), strides=2),
+
+    Conv2D(128, (3, 3), activation="relu"),
+    MaxPool2D(pool_size=(2, 2), strides=2),
+
+    Flatten(),
+    Dense(64, activation="relu"),
+    Dense(128, activation="relu"),
+    Dense(26, activation="softmax")
+])
+
+model.compile(
+    optimizer=Adam(learning_rate=0.001),
+    loss="categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+history = model.fit(
+    train_X,
+    train_yOHE,
+    epochs=1,
+    validation_data=(test_X, test_yOHE)
+)
+
+model.summary()
+model.save("model_hand.h5")
+
+print("Validation Accuracy:", history.history["val_accuracy"])
+print("Training Accuracy:", history.history["accuracy"])
+print("Validation Loss:", history.history["val_loss"])
+print("Training Loss:", history.history["loss"])
+
+fig, axes = plt.subplots(3, 3, figsize=(8, 9))
+axes = axes.flatten()
+
+for i, ax in enumerate(axes):
+    img = np.reshape(test_X[i], (28, 28))
+    ax.imshow(img, cmap="gray")
+    pred = word_dict[np.argmax(model.predict(test_X[i].reshape(1, 28, 28, 1), verbose=0))]
+    ax.set_title("Prediction: " + pred)
+    ax.axis("off")
+
+plt.show()
+
+img = cv2.imread("test_image.jpg")
+img_copy = img.copy()
+
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+img = cv2.resize(img, (400, 440))
+
+img_copy = cv2.GaussianBlur(img_copy, (7, 7), 0)
+img_gray = cv2.cvtColor(img_copy, cv2.COLOR_BGR2GRAY)
+
+_, img_thresh = cv2.threshold(
+    img_gray,
+    100,
+    255,
+    cv2.THRESH_BINARY_INV
+)
+
+img_final = cv2.resize(img_thresh, (28, 28))
+img_final = img_final.reshape(1, 28, 28, 1)
+
+img_pred = word_dict[np.argmax(model.predict(img_final, verbose=0))]
+
+cv2.putText(
+    img,
+    "Image Data",
+    (100, 25),
+    cv2.FONT_HERSHEY_DUPLEX,
+    1,
+    (255, 0, 0),
+    2
+)
+
+cv2.putText(
+    img,
+    "Character Prediction: " + img_pred,
+    (10, 410),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    1,
+    (0, 0, 255),
+    2
+)
+
+cv2.imshow("Character Recognition", cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
+
+while True:
+    if cv2.waitKey(1) & 0xFF == 27:
+        break
+
+cv2.destroyAllWindows()
+
+

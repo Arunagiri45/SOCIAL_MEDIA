@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-comments"></i>
+
+            <span>Social Media</span>
+
+        </div>
+
+        <div class="search-area">
+
+            <input
+                type="text"
+                id="searchUser"
+                placeholder="Search user by name...">
+
+            <button id="searchBtn">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+        </div>
+
+        <div class="welcome-area">
+
+            <img
+            src="https://i.pravatar.cc/45"
+            class="profile-image">
+
+            <span id="welcomeText">
+
+                Welcome
+
+            </span>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="main-content">
+
+
+        <!-- CREATE POST -->
+
+        <div class="create-post-card">
+
+            <h2>
+
+                <i class="fa-solid fa-pen-to-square"></i>
+
+                What's on your mind?
+
+            </h2>
+
+            <textarea
+
+                id="postContent"
+
+                placeholder="Share your thoughts with everyone..."
+
+            ></textarea>
+
+            <button id="postBtn">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Post
+
+            </button>
+
+        </div>
+
+
+
+        <!-- POSTS -->
+
+        <div class="feed-section">
+
+            <h2>
+
+                <i class="fa-solid fa-newspaper"></i>
+
+                Recent Posts
+
+            </h2>
+
+            <div id="postsContainer">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Floating Logout -->
+
+    <button
+
+        id="logoutBtn"
+
+        class="logout-btn">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </button>
+
+
+
+    <script src="js/supabase.js"></script>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

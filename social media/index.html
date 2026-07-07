@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Social Media Platform</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <h1>Social Media Platform</h1>
+
+        <p>Connect • Share • Discover</p>
+
+        <form id="loginForm">
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter Your Name"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter Email Address"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter Password"
+                    required>
+
+            </div>
+
+            <div class="button-group">
+
+                <button
+                    type="button"
+                    id="registerBtn"
+                    class="register-btn">
+
+                    Register
+
+                </button>
+
+                <button
+                    type="button"
+                    id="loginBtn"
+                    class="login-btn">
+
+                    Login
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <p class="bottom-text">
+
+            New User?
+            Click <b>Register</b>
+
+            <br><br>
+
+            Existing User?
+            Click <b>Login</b>
+
+        </p>
+
+    </div>
+
+</div>
+
+<script src="js/supabase.js"></script>
+<script src="js/login.js"></script>
+
+</body>
+
+</html>
